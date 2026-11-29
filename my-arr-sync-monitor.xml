@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>arr-sync-monitor</Name>
+  <Repository>ghcr.io/jbowensii/arr-sync-monitor:latest</Repository>
+  <Registry>https://github.com/jbowensii/arr-sync-monitor/pkgs/container/arr-sync-monitor</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jbowensii/arr-sync-monitor/issues</Support>
+  <Project>https://github.com/jbowensii/arr-sync-monitor</Project>
+  <Overview>
+    Arr Media &amp; Fleet Sync Monitor — Real-time dark-mode dashboard for homelab media stacks and inter-tower data replication.[br][br]
+    Monitors live import and download queues across Lidarr, Sonarr, Radarr, Whisparr, and SABnzbd on Tower05, while tracking automated rsync mirroring from Tower01 to Tower02 (TV Shows, Movies, Music) with live logs and queue distribution charts.
+  </Overview>
+  <Category>MediaApp:Video MediaApp:Music Productivity: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8088]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jbowensii/unraid-templates/main/my-arr-sync-monitor.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/sonarr.png</Icon>
+  <Config
+    Name="WebUI Port"
+    Target="8088"
+    Default="8088"
+    Mode="tcp"
+    Description="Web dashboard listening port."
+    Type="Port"
+    Display="always"
+    Required="true"
+    Mask="false">8088</Config>
+  <Config
+    Name="Backups Path"
+    Target="/backups"
+    Default="/mnt/user/backups"
+    Mode="ro"
+    Description="Path to host backups directory where sync-orchestrator.log and sync-*.log live."
+    Type="Path"
+    Display="always"
+    Required="true"
+    Mask="false">/mnt/user/backups</Config>
+  <Config
+    Name="Arr Host URL"
+    Target="ARR_HOST"
+    Default="http://tower05"
+    Mode=""
+    Description="Base URL for the Arr stack host (e.g. http://tower05 or http://10.47.40.45)."
+    Type="Variable"
+    Display="always"
+    Required="true"
+    Mask="false">http://tower05</Config>
+  <Config
+    Name="Sonarr API Key"
+    Target="SONARR_API_KEY"
+    Default=""
+    Mode=""
+    Description="Optional API Key for Sonarr."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="true"></Config>
+  <Config
+    Name="Radarr API Key"
+    Target="RADARR_API_KEY"
+    Default=""
+    Mode=""
+    Description="Optional API Key for Radarr."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="true"></Config>
+  <Config
+    Name="Lidarr API Key"
+    Target="LIDARR_API_KEY"
+    Default=""
+    Mode=""
+    Description="Optional API Key for Lidarr."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="true"></Config>
+</Container>
