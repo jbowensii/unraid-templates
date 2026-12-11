@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ben3-removal</Name>
+  <Repository>ghcr.io/jbowensii/ben3:latest</Repository>
+  <Registry>https://github.com/jbowensii/unraid-templates/pkgs/container/ben3</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Overview>BEN3 image background removal service. POST image to /remove, get transparent PNG. CUDA accelerated on V100.</Overview>
+  <Category>AI: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:7870]/health</WebUI>
+  <Icon>https://raw.githubusercontent.com/jbowensii/unraid-templates/main/icons/ben3.svg</Icon>
+  <ExtraParams>--runtime=nvidia --restart=unless-stopped</ExtraParams>
+  <Config Name="Service Port" Target="7870" Default="7870" Mode="tcp" Description="HTTP port" Type="Port" Display="always" Required="true" Mask="false">7870</Config>
+  <Config Name="Weights" Target="/models/ben3.safetensors" Default="/mnt/cache_ssd/ai-models/ben3/ben3.safetensors" Mode="ro" Description="Weights file path" Type="Path" Display="always" Required="true" Mask="false">/mnt/cache_ssd/ai-models/ben3/ben3.safetensors</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="GPU-843f741b-9b99-5d5e-d424-68783dd52d15" Mode="" Description="Tesla V100 UUID" Type="Variable" Display="always" Required="true" Mask="false">GPU-843f741b-9b99-5d5e-d424-68783dd52d15</Config>
+</Container>
