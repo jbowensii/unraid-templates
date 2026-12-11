@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>free-games-claimer</Name>
+  <Repository>ghcr.io/vogler/free-games-claimer:dev</Repository>
+  <Registry>https://github.com/vogler/free-games-claimer/pkgs/container/free-games-claimer</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/vogler/free-games-claimer/issues</Support>
+  <Project>https://github.com/vogler/free-games-claimer</Project>
+  <Overview>Automatically claims free games and DLCs on the Epic Games Store, Amazon Prime Gaming and GOG.</Overview>
+  <Category>Tools:Other</Category>
+  <Icon>https://raw.githubusercontent.com/vogler/free-games-claimer/main/docs/logo.png</Icon>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/cache_docker_ssd/appdata/free-games-claimer</HostDir>
+      <ContainerDir>/fgc/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Port>
+    <ContainerPort>6080</ContainerPort>
+    <HostPort>6080</HostPort>
+    <Protocol>tcp</Protocol>
+  </Port>
+  <Environment>
+    <Variable>
+      <Name>VNC_PASSWORD</Name>
+      <Value>dDuHmJCmgKYN40d5</Value>
+    </Variable>
+    <Variable>
+      <Name>WIDTH</Name>
+      <Value>1280</Value>
+    </Variable>
+    <Variable>
+      <Name>HEIGHT</Name>
+      <Value>1280</Value>
+    </Variable>
+    <Variable>
+      <Name>TZ</Name>
+      <Value>America/New_York</Value>
+    </Variable>
+  </Environment>
+  <Config Name="AppData" Target="/fgc/data" Default="/mnt/cache_docker_ssd/appdata/free-games-claimer" Mode="rw" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="noVNC Port" Target="6080" Default="6080" Mode="tcp" Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="VNC Password" Target="VNC_PASSWORD" Default="dDuHmJCmgKYN40d5" Mode="" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Width" Target="WIDTH" Default="1280" Mode="" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Height" Target="HEIGHT" Default="1280" Mode="" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Timezone" Target="TZ" Default="America/New_York" Mode="" Type="Variable" Display="always" Required="true" Mask="false"/>
+</Container>
