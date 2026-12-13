@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>baidu-ocr</Name>
+  <Repository>ghcr.io/jbowensii/baidu-ocr:latest</Repository>
+  <Network>bridge</Network>
+  <Overview>Baidu Unlimited-OCR 2 Service.</Overview>
+  <Category>AI: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:7871]/health</WebUI>
+  <ExtraParams>--runtime=nvidia --restart=unless-stopped</ExtraParams>
+  <Config Name="Port" Target="7871" Default="7871" Mode="tcp" Type="Port" Display="always" Required="true" Mask="false">7871</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="GPU-843f741b-9b99-5d5e-d424-68783dd52d15" Type="Variable" Display="always" Required="true" Mask="false">GPU-843f741b-9b99-5d5e-d424-68783dd52d15</Config>
+</Container>
