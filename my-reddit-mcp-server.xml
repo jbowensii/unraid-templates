@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>reddit-mcp-server</Name>
+  <Repository>ghcr.io/jordanburke/reddit-mcp-server:latest</Repository>
+  <Registry>https://ghcr.io/jordanburke/reddit-mcp-server</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jordanburke/reddit-mcp-server/issues</Support>
+  <Project>https://github.com/jordanburke/reddit-mcp-server</Project>
+  <Overview>Reddit MCP server (jordanburke/reddit-mcp-server) in KEYLESS read-only mode - no Reddit API client ID/secret, no username/password. Keyless reads come from Reddit RSS (Reddit retired RSS 2026-11-13) with fallback to the free third-party Arctic Shift archive, so most per-subreddit / per-post / per-user read tools work; ranked "top/hot" come back newest-first (not ranked) and the home feed / multireddits have no keyless source. Served over Streamable HTTP for registration in MCPJungle on Tower03: endpoint /mcp on port 3000. The /mcp endpoint is bearer-token protected - set OAUTH_ENABLED=true and OAUTH_TOKEN to a secret (openssl rand -hex 32); the token is stored in Vaultwarden "API Keys" and must NEVER be committed to this repo or baked into the image. /health answers without a token. Write tools (create/reply/edit/delete) need OAuth + Reddit user credentials and are intentionally NOT configured here. Keep LAN-internal.</Overview>
+  <Category>Tools: AI:</Category>
+  <WebUI>http://[IP]:[PORT:3000]/health</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jbowensii/unraid-templates/main/my-reddit-mcp-server.xml</TemplateURL>
+  <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/png/reddit.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="HTTP Port" Target="3000" Default="3000" Mode="tcp" Description="Streamable-HTTP MCP endpoint (http://host:3000/mcp). Host port 3000 -&gt; container 3000." Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="TRANSPORT_TYPE" Target="TRANSPORT_TYPE" Default="httpStream" Mode="" Description="Serve MCP over Streamable HTTP. Must be httpStream (the default stdio does not serve HTTP)." Type="Variable" Display="always" Required="true" Mask="false">httpStream</Config>
+  <Config Name="HOST" Target="HOST" Default="0.0.0.0" Mode="" Description="Bind address inside the container. 0.0.0.0 so the published port is reachable (the image already defaults to this)." Type="Variable" Display="advanced" Required="true" Mask="false">0.0.0.0</Config>
+  <Config Name="PORT" Target="PORT" Default="3000" Mode="" Description="Container listen port; keep equal to the HTTP Port above." Type="Variable" Display="advanced" Required="true" Mask="false">3000</Config>
+  <Config Name="OAUTH_ENABLED" Target="OAUTH_ENABLED" Default="true" Mode="" Description="Require a bearer token on /mcp. Keep true." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="OAUTH_TOKEN" Target="OAUTH_TOKEN" Default="" Mode="" Description="Bearer token protecting /mcp. Generate with: openssl rand -hex 32. Stored in Vaultwarden 'API Keys'. NEVER commit this value to the repo or bake it into the image." Type="Variable" Display="always" Required="true" Mask="true"/>
+</Container>
