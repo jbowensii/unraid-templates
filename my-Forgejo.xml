@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0"?>
 <Container version="2">
   <Name>Forgejo</Name>
-  <Repository>codeberg.org/forgejo/forgejo:16</Repository>
+  <Repository>codeberg.org/forgejo/forgejo:17</Repository>
   <Registry>https://codeberg.org/forgejo/-/packages/container/forgejo/versions</Registry>
   <Network>bridge</Network>
   <MyIP/>
@@ -15,7 +15,7 @@
 &#13;
 SETUP: After first start, open the WebUI on port 3000 and complete the initial installation wizard. Set the Server Domain and Base URL to your external hostname, enable Git LFS, create your admin account, and disable open registration for a private instance.&#13;
 &#13;
-NOTE: Forgejo does not use a rolling 'latest' tag by design. This template is pinned to major version 16. To move to the next major version, manually edit the tag in Repository. See https://forgejo.org/faq/</Overview>
+NOTE: Forgejo does not use a rolling 'latest' tag by design. This template is pinned to major version 17. To move to the next major version, manually edit the tag in Repository. See https://forgejo.org/faq/</Overview>
   <Category>Cloud: Network:Other Tools:</Category>
   <WebUI>http://[IP]:[PORT:3100]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/jbowensii/unraid-templates/main/my-Forgejo.xml</TemplateURL>
