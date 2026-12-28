@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>gluetun-webui</Name>
+  <Repository>scuzza/gluetun-webui:latest</Repository>
+  <Registry>https://hub.docker.com/r/scuzza/gluetun-webui</Registry>
+  <Network>container:GluetunVPN</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Sir-Scuzza/gluetun-webui/issues</Support>
+  <Project>https://github.com/Sir-Scuzza/gluetun-webui</Project>
+  <ReadMe>https://github.com/Sir-Scuzza/gluetun-webui#readme</ReadMe>
+  <Overview>Web page that shows the GluetunVPN status, public IP and DNS state, and can stop or start the tunnel. The page has NO login of its own: put it behind Authelia and never expose it to the internet.&#13;
+&#13;
+Runs inside the GluetunVPN network, so it reaches the control server at 127.0.0.1:8000 whatever IP Gluetun gets. Its port must be published on GluetunVPN and listed in FIREWALL_INPUT_PORTS.&#13;
+&#13;
+The API key is read from the file gluetun_api_key in the Secrets folder and must match the key in Gluetun's /gluetun/auth/config.toml (read only when Gluetun starts). Leave the route GET /v1/vpn/settings out of that role: it returns the VPN username and password in plain text and this page passes them on to the browser.</Overview>
+  <Category>Network:VPN Network:Management Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:9705]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jbowensii/unraid-templates/main/my-gluetun-webui.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Sir-Scuzza/gluetun-webui/main/src/public/favicon.svg</Icon>
+  <ExtraParams>--restart unless-stopped --read-only --tmpfs /tmp --cap-drop=ALL --security-opt no-new-privileges:true --health-cmd='wget -qO- http://127.0.0.1:9705/api/instances || exit 1'</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1798459200</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>GluetunVPN container running; port 9705 published on GluetunVPN and in FIREWALL_INPUT_PORTS; /gluetun/auth/config.toml with a matching API key</Requires>
+  <Config Name="PORT" Target="PORT" Default="9705" Mode="" Description="Port the page listens on inside the GluetunVPN network. Change the health check in Extra Parameters too." Type="Variable" Display="always" Required="true" Mask="false">9705</Config>
+  <Config Name="GLUETUN_CONTROL_URL" Target="GLUETUN_CONTROL_URL" Default="http://127.0.0.1:8000" Mode="" Description="Gluetun control server. Same network namespace, so localhost." Type="Variable" Display="always" Required="true" Mask="false">http://127.0.0.1:8000</Config>
+  <Config Name="GLUETUN_NAME" Target="GLUETUN_NAME" Default="GluetunVPN" Mode="" Description="Name shown on the page." Type="Variable" Display="advanced" Required="false" Mask="false">GluetunVPN</Config>
+  <Config Name="Secrets" Target="/run/secrets" Default="/mnt/user/appdata/gluetun-webui" Mode="ro" Description="Folder holding the file gluetun_api_key." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gluetun-webui</Config>
+</Container>
